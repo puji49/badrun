@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Ulang Tahun Badrun! 🎂</title>
+<meta name="description" content="Halaman ulang tahun spesial untuk Badrun. Jangan dibangunin, tapi tolong dirayakan.">
+<meta property="og:title" content="Selamat Ulang Tahun Badrun! 🎂">
+<meta property="og:description" content="Badrun ulang tahun. Beliau lagi tidur, tapi pestanya jalan terus.">
+<meta property="og:image" content="foto-badrun.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#FBE9F5; --tinta:#35124D; --pink:#FF3D8B; --mint:#4FE0B0;
+  --matahari:#FFD23F; --langit:#4CC3FF; --lilac:#C9A7FF; --putih:#FFFDF8;
+  --judul:"Bagel Fat One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --isi:"Baloo 2","Trebuchet MS",Verdana,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--isi);font-weight:500;font-size:18px;line-height:1.5;color:var(--tinta);
+  background:var(--kertas);
+  background-image:radial-gradient(var(--lilac) 2px,transparent 2.5px);background-size:28px 28px;
+  overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--langit);outline-offset:3px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* pita berjalan */
+.pita{background:var(--tinta);color:var(--matahari);font-family:var(--judul);font-size:20px;white-space:nowrap;overflow:hidden;padding:8px 0}
+.pita div{display:inline-block;padding-left:100%;animation:jalan 28s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* tombol bergaya stiker */
+.tombol{display:inline-block;cursor:pointer;background:var(--matahari);border:4px solid var(--tinta);border-radius:16px;
+  padding:10px 20px;font-weight:800;box-shadow:5px 5px 0 var(--tinta);transition:transform .12s,box-shadow .12s}
+.tombol:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--tinta)}
+.tombol:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--tinta)}
+.tombol.pink{background:var(--pink);color:#fff}
+.tombol.mint{background:var(--mint)}
+.tombol.langit{background:var(--langit)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:48px 0 40px}
+.hero h1{font-family:var(--judul);font-weight:400;font-size:clamp(44px,8vw,92px);line-height:.98;letter-spacing:.5px;
+  text-shadow:4px 4px 0 var(--matahari)}
+.hero h1 .nama{display:inline-block;color:var(--pink);text-shadow:4px 4px 0 var(--tinta);transform:rotate(-3deg);margin-top:6px}
+.hero p.sub{margin:22px 0 26px;font-size:20px;max-width:30em}
+.aksi{display:flex;flex-wrap:wrap;gap:14px}
+
+.bingkai{position:relative;justify-self:center;width:min(100%,380px);transform:rotate(3deg);transition:transform .3s}
+.bingkai .foto{display:block;width:100%;border:6px solid var(--tinta);border-radius:22px;box-shadow:10px 10px 0 var(--pink);background:var(--putih);aspect-ratio:720/1048;object-fit:cover}
+.bingkai.bangun{animation:goyang .5s 4}
+@keyframes goyang{0%,100%{transform:rotate(3deg)}25%{transform:rotate(-6deg) scale(1.04)}75%{transform:rotate(9deg) scale(1.04)}}
+.balon-ucap{position:absolute;top:-34px;left:-30px;max-width:230px;background:var(--putih);border:4px solid var(--tinta);border-radius:20px;
+  padding:8px 14px;font-weight:800;font-size:16px;line-height:1.25;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--tinta);cursor:pointer;z-index:2}
+.balon-ucap::after{content:"";position:absolute;bottom:-18px;left:46px;width:20px;height:20px;background:var(--putih);
+  border-right:4px solid var(--tinta);border-bottom:4px solid var(--tinta);transform:rotate(45deg) skew(10deg,10deg)}
+.zzz{position:absolute;right:-6px;top:70px;font-family:var(--judul);font-size:36px;color:var(--langit);-webkit-text-stroke:2px var(--tinta);pointer-events:none}
+.zzz span{position:absolute;opacity:0;animation:zzz 3s infinite}
+.zzz span:nth-child(2){animation-delay:1s;font-size:.8em}
+.zzz span:nth-child(3){animation-delay:2s;font-size:.6em}
+@keyframes zzz{0%{opacity:0;transform:translate(0,30px) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(34px,-70px) rotate(20deg)}}
+.bingkai.bangun .zzz{display:none}
+.stiker{position:absolute;bottom:-18px;right:-14px;background:var(--matahari);border:4px solid var(--tinta);border-radius:50%;
+  width:104px;height:104px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;line-height:1.1;
+  transform:rotate(14deg);box-shadow:3px 3px 0 var(--tinta)}
+
+/* section umum */
+section{padding:44px 0}
+h2{font-family:var(--judul);font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.05;margin-bottom:8px}
+.ket{margin-bottom:26px;max-width:36em}
+
+/* lilin */
+.kue{background:var(--putih);border:5px solid var(--tinta);border-radius:28px;padding:30px 20px 24px;box-shadow:8px 8px 0 var(--langit);text-align:center}
+.lilin-baris{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);margin:16px 0 0;min-height:130px;align-items:flex-end}
+.lilin{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:44px}
+.api{font-size:34px;line-height:1;height:40px;transform-origin:50% 100%;animation:api .4s infinite alternate}
+.lilin.padam .api{animation:none;opacity:.9;transform:none}
+.lilin.padam .api::before{content:"💨"}
+.lilin:not(.padam) .api::before{content:"🔥"}
+@keyframes api{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.12)}}
+.batang{width:20px;height:70px;border:3px solid var(--tinta);border-radius:6px;
+  background:repeating-linear-gradient(135deg,var(--pink) 0 10px,#fff 10px 20px)}
+.lilin:nth-child(even) .batang{background:repeating-linear-gradient(135deg,var(--langit) 0 10px,#fff 10px 20px)}
+.badan-kue{height:70px;max-width:520px;margin:0 auto;border:5px solid var(--tinta);border-radius:20px 20px 10px 10px;
+  background:linear-gradient(var(--pink) 0 28px,#FFB4D6 28px);position:relative}
+.badan-kue::after{content:"";position:absolute;inset:36px 12px 10px;background:radial-gradient(var(--matahari) 4px,transparent 5px) 0 0/26px 20px}
+#hasilKue{font-weight:800;font-size:20px;min-height:2.6em;margin-top:18px}
+
+/* penghargaan */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.piagam{background:var(--putih);border:5px solid var(--tinta);border-radius:14px;padding:22px 20px;box-shadow:7px 7px 0 var(--tinta);position:relative}
+.piagam:nth-child(1){transform:rotate(-2deg);background:#FFF3B8}
+.piagam:nth-child(2){transform:rotate(1.5deg);background:#C8F7E6}
+.piagam:nth-child(3){transform:rotate(-1deg);background:#E4D3FF}
+.piagam .emoji{font-size:46px;line-height:1}
+.piagam h3{font-family:var(--judul);font-weight:400;font-size:24px;line-height:1.1;margin:8px 0}
+
+/* ramalan */
+.ramal{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--tinta);color:var(--putih);
+  border-radius:28px;padding:28px;box-shadow:8px 8px 0 var(--pink)}
+.ramal .bola{font-size:84px;cursor:pointer;background:none;border:0;line-height:1}
+.ramal .bola:active{transform:scale(.9)}
+#ramalan{font-weight:800;font-size:22px;line-height:1.3;margin-bottom:14px}
+
+/* buku ucapan */
+form{display:grid;gap:12px;background:var(--putih);border:5px solid var(--tinta);border-radius:24px;padding:22px;box-shadow:8px 8px 0 var(--mint)}
+input,textarea{width:100%;background:#fff;border:3px solid var(--tinta);border-radius:12px;padding:10px 14px}
+textarea{min-height:90px;resize:vertical}
+.ucapan-daftar{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:28px}
+.ucapan-daftar li{border:4px solid var(--tinta);border-radius:14px;padding:12px 16px;background:var(--putih);box-shadow:4px 4px 0 var(--tinta)}
+.ucapan-daftar li:nth-child(3n+1){background:#FFF3B8;transform:rotate(-1.5deg)}
+.ucapan-daftar li:nth-child(3n+2){background:#C8F7E6;transform:rotate(1deg)}
+.ucapan-daftar li:nth-child(3n){background:#FFD3E6;transform:rotate(-.5deg)}
+.ucapan-daftar b{display:block;font-family:var(--judul);font-weight:400;font-size:19px}
+
+footer{text-align:center;padding:40px 20px 60px;font-weight:700}
+
+/* balon terbang */
+.balon{position:fixed;bottom:-140px;width:70px;height:88px;border:4px solid var(--tinta);border-radius:50% 50% 48% 48%;cursor:pointer;z-index:40;
+  animation:naik linear forwards}
+.balon::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:50px;background:var(--tinta)}
+@keyframes naik{to{transform:translateY(-125vh) translateX(var(--geser))}}
+.pesan-pop{position:fixed;z-index:60;font-family:var(--judul);font-size:26px;color:var(--pink);-webkit-text-stroke:2px var(--tinta);pointer-events:none;animation:pop 1.2s forwards}
+@keyframes pop{to{transform:translateY(-70px) scale(1.3);opacity:0}}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:60px}
+  .bingkai{order:-1;margin-bottom:12px}
+  .ramal{grid-template-columns:1fr;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="pita" aria-hidden="true"><div>🎉 SELAMAT ULANG TAHUN BADRUN 🎂 &nbsp; 👑 RAJA TIDUR SIANG 👑 &nbsp; 🎈 UMUR BOLEH BERTAMBAH, KANTUK TETAP ISTIQOMAH 🎈 &nbsp; 🥳 TRAKTIR DONG, RUN! 🥳 &nbsp;</div></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>Selamat Ulang Tahun,<br><span class="nama">Badrun!</span></h1>
+      <p class="sub">Hari ini Badrun resmi naik level. Mahkota sudah dipasang, kue sudah datang, lilin sudah menyala. Tinggal orangnya yang belum sadar.</p>
+      <div class="aksi">
+        <button class="tombol pink" id="btnBangun">😴 Bangunin Badrun</button>
+        <button class="tombol mint" id="btnPesta">🎉 Hujan Konfeti</button>
+        <button class="tombol langit" id="btnMusik" aria-pressed="false">🎵 Nyanyi Bareng</button>
+      </div>
+    </div>
+
+    <div class="bingkai" id="bingkai">
+      <button class="balon-ucap" id="ucap" type="button">Zzz... kuenya jangan dimakan dulu...</button>
+      <img class="foto" src="foto-badrun.jpg" alt="Badrun tertidur di kursi memakai kemeja bunga dengan mahkota emoji dan kue ulang tahun bertuliskan lilin biru">
+      <div class="zzz" aria-hidden="true"><span>Z</span><span>Z</span><span>Z</span></div>
+      <div class="stiker">Umur: rahasia negara</div>
+    </div>
+  </header>
+
+  <section id="kue">
+    <h2>Tiup lilinnya, Run!</h2>
+    <p class="ket">Karena Badrun lagi tidur, tolong tiup lilinnya atas nama beliau. Klik tiap lilin. Jangan lupa bikin permintaan.</p>
+    <div class="kue">
+      <div class="lilin-baris" id="lilinBaris"></div>
+      <div class="badan-kue" aria-hidden="true"></div>
+      <p id="hasilKue" role="status">Lilin menyala: 5. Mohon bantu tiupannya.</p>
+      <button class="tombol" id="btnUlangLilin" style="margin-top:6px">🔥 Nyalakan lagi</button>
+    </div>
+  </section>
+
+  <section id="penghargaan">
+    <h2>Piagam Penghargaan Resmi</h2>
+    <p class="ket">Diberikan oleh Panitia Ulang Tahun Badrun (anggota: kita semua), setelah rapat singkat 4 menit.</p>
+    <div class="grid3">
+      <article class="piagam"><div class="emoji">🏆</div><h3>Juara Umum Tidur Nyenyak</h3><p>Tetap terlelap di tengah dekorasi bunga, kue, dan mahkota. Dedikasi yang tidak bisa ditiru siapa pun.</p></article>
+      <article class="piagam"><div class="emoji">🎧</div><h3>Pendengar Musik Paling Khusyuk</h3><p>Earphone masih terpasang, jiwa sudah di alam lain. Lagunya pasti enak, atau membosankan banget.</p></article>
+      <article class="piagam"><div class="emoji">👑</div><h3>Raja Mahkota Paling Pas</h3><p>Mahkotanya melayang tepat di atas kepala. Pas banget, nggak ada yang protes, nggak ada yang berani.</p></article>
+    </div>
+  </section>
+
+  <section id="ramal">
+    <h2>Ramalan Nasib Badrun</h2>
+    <p class="ket">Klik bola kristal. Akurasi 100% (kalau dipercaya).</p>
+    <div class="ramal">
+      <button class="bola" id="bola" aria-label="Ramal nasib Badrun">🔮</button>
+      <div>
+        <p id="ramalan" role="status">Bola kristal sedang tidur juga. Klik buat bangunin.</p>
+        <button class="tombol" id="btnRamal">Ramal lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ucapan">
+    <h2>Buku Ucapan</h2>
+    <p class="ket">Tulis ucapan terbaikmu (atau terlucumu). Ucapan tersimpan di browser ini saja, jadi tidak perlu takut Badrun baca duluan.</p>
+    <form id="form">
+      <input id="nama" placeholder="Nama kamu" maxlength="30" required>
+      <textarea id="pesan" placeholder="Selamat ulang tahun Badrun, semoga..." maxlength="200" required></textarea>
+      <button class="tombol pink" type="submit">🎈 Kirim ucapan</button>
+    </form>
+    <ul class="ucapan-daftar" id="daftar"></ul>
+  </section>
+
+</main>
+
+<footer>
+  Dibuat dengan cinta, kopi, dan sedikit rasa iseng.<br>
+  Dilarang membangunkan Badrun. Eh, bangunin aja deh, kuenya keburu habis. 🎂
+</footer>
+
+<script>
+(function(){
+  var $ = function(s){return document.querySelector(s)};
+  var kurangGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===== konfeti ===== */
+  var cv = $("#confetti"), cx = cv.getContext("2d"), bit = [], jalan = false;
+  var warna = ["#FF3D8B","#FFD23F","#4FE0B0","#4CC3FF","#C9A7FF","#FFFFFF"];
+  function ukur(){cv.width = innerWidth; cv.height = innerHeight}
+  addEventListener("resize", ukur); ukur();
+  function ledak(x, y, n){
+    if(kurangGerak) n = Math.min(n, 12);
+    for(var i=0;i<n;i++){
+      var a = Math.random()*Math.PI*2, v = 4+Math.random()*9;
+      bit.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:6+Math.random()*8,h:4+Math.random()*6,
+        r:Math.random()*6,vr:(Math.random()-.5)*.4,c:warna[(Math.random()*warna.length)|0],l:110+Math.random()*60});
+    }
+    if(!jalan){jalan = true; requestAnimationFrame(gambar)}
+  }
+  function hujan(){
+    for(var i=0;i<6;i++) setTimeout(function(){ledak(Math.random()*innerWidth, -10, 40)}, i*180);
+  }
+  function gambar(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    bit = bit.filter(function(p){return p.l>0 && p.y<cv.height+30});
+    bit.forEach(function(p){
+      p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l--;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
+    });
+    if(bit.length) requestAnimationFrame(gambar); else {jalan = false; cx.clearRect(0,0,cv.width,cv.height)}
+  }
+
+  /* ===== balon terbang ===== */
+  var candaBalon = ["Duar! 🎈","Ssst, Badrun lagi tidur","Yah, balonnya meletus","Traktir dong!","Panjang umur!","Zzz...","Mana kuenya?"];
+  function balon(){
+    var b = document.createElement("div");
+    b.className = "balon"; b.setAttribute("role","button"); b.setAttribute("aria-label","Pecahkan balon");
+    b.style.left = (5+Math.random()*88)+"vw";
+    b.style.background = warna[(Math.random()*5)|0];
+    b.style.setProperty("--geser", (Math.random()*80-40)+"px");
+    b.style.animationDuration = (9+Math.random()*7)+"s";
+    b.addEventListener("click", function(e){
+      ledak(e.clientX, e.clientY, 36); teks(e.clientX, e.clientY, candaBalon[(Math.random()*candaBalon.length)|0]); b.remove();
+    });
+    b.addEventListener("animationend", function(){b.remove()});
+    document.body.appendChild(b);
+  }
+  function teks(x, y, t){
+    var s = document.createElement("div"); s.className = "pesan-pop"; s.textContent = t;
+    s.style.left = Math.min(x, innerWidth-200)+"px"; s.style.top = y+"px";
+    document.body.appendChild(s); setTimeout(function(){s.remove()}, 1200);
+  }
+  if(!kurangGerak){ for(var i=0;i<6;i++) setTimeout(balon, i*700); setInterval(balon, 2600); }
+
+  /* ===== bangunin Badrun ===== */
+  var ucap = $("#ucap"), bingkai = $("#bingkai"), lagiBangun = false;
+  var tidur = ["Zzz... kuenya jangan dimakan dulu...","Zzz... lima menit lagi...","Zzz... iya bos, laporan besok...","Zzz... ini mimpi apa nyata..."];
+  var kaget = ["HAH?! UDAH ULANG TAHUN?!","KUENYA MANA?!","Siapa yang pasang mahkota ini?!","Bentar... ini bukan mimpi?"];
+  var ti = 0;
+  ucap.addEventListener("click", function(){ti = (ti+1)%tidur.length; ucap.textContent = tidur[ti]});
+  $("#btnBangun").addEventListener("click", function(){
+    if(lagiBangun) return; lagiBangun = true;
+    bingkai.classList.add("bangun");
+    var r = bingkai.getBoundingClientRect();
+    ledak(r.left+r.width/2, r.top+r.height/3, 120);
+    var k = 0; ucap.textContent = kaget[0];
+    var t = setInterval(function(){k++; if(k<kaget.length) ucap.textContent = kaget[k]}, 850);
+    setTimeout(function(){
+      clearInterval(t); bingkai.classList.remove("bangun");
+      ucap.textContent = "Yaudah deh... Zzz... lanjut tidur."; lagiBangun = false;
+    }, 3600);
+  });
+  $("#btnPesta").addEventListener("click", hujan);
+
+  /* ===== musik Happy Birthday (WebAudio, tanpa file) ===== */
+  var ac = null, main = false, timer = [];
+  var N = {C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,Bb:466.16,C2:523.25};
+  var lagu = [["C",.75],["C",.25],["D",1],["C",1],["F",1],["E",2],
+              ["C",.75],["C",.25],["D",1],["C",1],["G",1],["F",2],
+              ["C",.75],["C",.25],["C2",1],["A",1],["F",1],["E",1],["D",1],
+              ["Bb",.75],["Bb",.25],["A",1],["F",1],["G",1],["F",2]];
+  var btnMusik = $("#btnMusik");
+  function nyanyi(){
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    var t = ac.currentTime+.05, bpm = .42;
+    lagu.forEach(function(n){
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.value = N[n[0]];
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.25,t+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+n[1]*bpm);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+n[1]*bpm);
+      t += n[1]*bpm;
+    });
+    var total = (t-ac.currentTime)*1000;
+    timer.push(setTimeout(function(){berhenti(); hujan()}, total));
+  }
+  function berhenti(){
+    main = false; btnMusik.setAttribute("aria-pressed","false"); btnMusik.textContent = "🎵 Nyanyi Bareng";
+    timer.forEach(clearTimeout); timer = [];
+    if(ac){ac.close(); ac = null}
+  }
+  btnMusik.addEventListener("click", function(){
+    if(main){berhenti(); return}
+    main = true; btnMusik.setAttribute("aria-pressed","true"); btnMusik.textContent = "⏹ Stop dulu";
+    nyanyi();
+  });
+
+  /* ===== lilin ===== */
+  var baris = $("#lilinBaris"), hasil = $("#hasilKue"), JUMLAH = 5;
+  var doa = ["Permintaan dikabulkan: tidur siang 5 menit lagi.","Permintaan dikabulkan: gaji naik, harga cabai turun.","Permintaan dikabulkan: nggak ada yang ngajak lembur.","Permintaan dikabulkan: kuenya nggak habis sebelum Badrun bangun.","Permintaan dikabulkan: WiFi kenceng seumur hidup."];
+  function lilin(){
+    baris.innerHTML = ""; hasil.textContent = "Lilin menyala: "+JUMLAH+". Mohon bantu tiupannya.";
+    for(var i=0;i<JUMLAH;i++){
+      var b = document.createElement("button"); b.className = "lilin"; b.type = "button"; b.setAttribute("aria-label","Tiup lilin "+(i+1));
+      b.innerHTML = '<span class="api"></span><span class="batang"></span>';
+      b.addEventListener("click", tiup); baris.appendChild(b);
+    }
+  }
+  function tiup(e){
+    var b = e.currentTarget; if(b.classList.contains("padam")) return;
+    b.classList.add("padam");
+    var sisa = baris.querySelectorAll(".lilin:not(.padam)").length;
+    var r = b.getBoundingClientRect(); ledak(r.left+r.width/2, r.top, 18);
+    if(sisa){ hasil.textContent = "Fuuuh! Sisa lilin menyala: "+sisa+"." }
+    else { hasil.textContent = doa[(Math.random()*doa.length)|0]; hujan(); }
+  }
+  $("#btnUlangLilin").addEventListener("click", lilin); lilin();
+
+  /* ===== ramalan ===== */
+  var ramalan = [
+    "Tahun ini Badrun akan bertemu rezeki. Rezekinya lagi di warung sebelah, tinggal traktir kita.",
+    "Dalam 30 hari ke depan, Badrun bakal bilang \"habis ini istirahat\" sebanyak 47 kali.",
+    "Ada kejutan besar menanti: notifikasi grup WhatsApp yang bisa dimute.",
+    "Badrun akan makin bijak, makin sabar, dan makin jago cari alasan buat tidur siang.",
+    "Bulan depan Badrun ketemu jodoh. Jodohnya: kasur baru yang empuk banget.",
+    "Karir menanjak. Pinggang juga. Tolong dijaga dua-duanya.",
+    "Awas, ada yang minta ditraktir hari ini. Orangnya mirip kamu yang baca ini.",
+    "Tahun ini Badrun bakal sukses besar, asal kuat melek lebih dari 3 jam."
+  ];
+  var ri = -1;
+  function ramal(){
+    var n; do{ n = (Math.random()*ramalan.length)|0 }while(n===ri); ri = n;
+    $("#ramalan").textContent = ramalan[n];
+    var r = $("#bola").getBoundingClientRect(); ledak(r.left+r.width/2, r.top+30, 24);
+  }
+  $("#bola").addEventListener("click", ramal); $("#btnRamal").addEventListener("click", ramal);
+
+  /* ===== buku ucapan (disimpan di browser pengunjung) ===== */
+  var daftar = $("#daftar"), KUNCI = "ucapan-badrun";
+  var awal = [
+    {n:"Panitia Tidur Siang", p:"Selamat ulang tahun, Run! Semoga kasurmu makin empuk dan alarmmu makin pelit bunyi."},
+    {n:"Kucing Tetangga", p:"Meong. (Artinya: panjang umur, bagi ikannya dong.)"}
+  ];
+  function muat(){
+    try{ var s = JSON.parse(localStorage.getItem(KUNCI)); return Array.isArray(s) ? s : [] }catch(e){ return [] }
+  }
+  function simpan(a){ try{ localStorage.setItem(KUNCI, JSON.stringify(a)) }catch(e){} }
+  function tampil(){
+    daftar.innerHTML = "";
+    muat().concat(awal).forEach(function(u){
+      var li = document.createElement("li"), b = document.createElement("b"), p = document.createElement("span");
+      b.textContent = u.n; p.textContent = u.p; li.appendChild(b); li.appendChild(p); daftar.appendChild(li);
+    });
+  }
+  $("#form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var a = muat(); a.unshift({n:$("#nama").value.trim(), p:$("#pesan").value.trim()});
+    simpan(a.slice(0,30)); e.target.reset(); tampil(); hujan();
+  });
+  tampil();
+
+  /* sambutan: ledakan konfeti pas halaman dibuka */
+  setTimeout(function(){ ledak(innerWidth/2, innerHeight/3, 140) }, 500);
+})();
+</script>
+</body>
+</html>
